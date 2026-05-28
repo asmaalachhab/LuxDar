@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>LuxDar</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.luxdar.app</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>LuxDar utilise votre position pour afficher les biens autour de vous.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>LuxDar utilise le micro pour la recherche vocale.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>LuxDar utilise vos fichiers pour l’upload des documents KYC.</string>
+</dict>
+</plist>

@@ -1,0 +1,55 @@
+{
+  "name": "luxdar-backend",
+  "version": "0.1.0",
+  "description": "LuxDar API REST pour la plateforme immobiliere de luxe au Maroc",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:migrate": "node src/database/migrate.js",
+    "db:seed": "node src/database/seed.js",
+    "db:seed:phase2": "node src/database/seed_phase2.js",
+    "db:setup": "npm run db:migrate && npm run db:seed && npm run db:seed:phase2",
+    "lint": "eslint src/",
+    "db:seed:morocco": "node src/database/seed_sql.js",
+    "db:validate": "psql \"$DATABASE_URL\" -f database/validation/001_check_relations.sql",
+    "db:setup:morocco": "npm run db:migrate && npm run db:seed:morocco",
+    "db:seed:bookings": "psql \"$DATABASE_URL\" -f database/seeds/002_booking_demo_data.sql",
+    "db:validate:bookings": "psql \"$DATABASE_URL\" -f database/validation/002_check_booking_phase2.sql",
+    "db:setup:bookings": "npm run db:migrate && npm run db:seed:morocco && npm run db:seed:bookings && npm run db:validate:bookings",
+    "db:validate:realtime": "psql \"$DATABASE_URL\" -f database/validation/003_check_realtime_phase.sql",
+    "db:validate:payments": "psql \"$DATABASE_URL\" -f database/validation/004_check_payments_phase.sql",
+    "db:validate:ai": "psql \"$DATABASE_URL\" -f database/validation/005_check_ai_assistant_phase.sql",
+    "db:validate:legal": "psql \"$DATABASE_URL\" -f database/validation/006_check_legal_phase.sql",
+    "db:validate:analytics": "psql \"$DATABASE_URL\" -f database/validation/007_check_analytics_phase.sql",
+    "db:setup:analytics": "npm run db:migrate && npm run db:validate:analytics"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.14",
+    "pg": "^8.12.0",
+    "socket.io": "^4.7.5",
+    "uuid": "^10.0.0",
+    "stripe": "^16.12.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.9.0",
+    "nodemon": "^3.1.4"
+  },
+  "author": "LuxDar Team",
+  "license": "UNLICENSED",
+  "private": true
+}
